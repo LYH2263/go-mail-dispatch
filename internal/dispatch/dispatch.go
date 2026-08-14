@@ -23,7 +23,7 @@ func (d *Dispatcher) Send(to, body string) error {
 		}
 		last = err
 
-if err.Error() == errs.ErrPermanent.Error() { // BUG: 包装后字符串不等
+if errors.Is(err, errs.ErrPermanent) {
 	return err
 }
 
